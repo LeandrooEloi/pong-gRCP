@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package pong;
+
+service PongService {
+  rpc ConnectPlayer (ConnectRequest) returns (ConnectResponse);
+  rpc MovePaddle (MovePaddleRequest) returns (MovePaddleResponse);
+  rpc GetGameState (GameStateRequest) returns (GameStateResponse);
+}
+
+message ConnectRequest {}
+
+message ConnectResponse {
+  bool success = 1;
+  int32 playerId = 2;
+  string message = 3;
+}
+
+message MovePaddleRequest {
+  int32 playerId = 1;
+  string direction = 2; // UP, DOWN, STOP
+}
+
+message MovePaddleResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message GameStateRequest {
+  int32 playerId = 1;
+}
+
+message GameStateResponse {
+  int32 ballX = 1;
+  int32 ballY = 2;
+  int32 paddle1Y = 3;
+  int32 paddle2Y = 4;
+  int32 score1 = 5;
+  int32 score2 = 6;
+  string status = 7;
+  bool gameOver = 8;
+  int32 winner = 9;
+}
